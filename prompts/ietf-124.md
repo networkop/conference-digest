@@ -131,7 +131,7 @@ show in the rendered view but stays in the source:
 conference: IETF 124 (Montreal)
 type: standards
 source_url: https://datatracker.ietf.org/meeting/124/agenda.json
-generated: 2026-11-16
+generated: 2026-11-23
 registry_key: ietf-124
 -->
 
@@ -527,11 +527,6 @@ This document specifies identifiers and challenges required to enable
    the Automated Certificate Management Environment (ACME) to issue
    certificates for use by TLS email services.
 
-### ACME Identifiers and Challenges for Telephone Numbers  (draft-ietf-acme-telephone)
-This document specifies identifiers and challenges required to enable
-   the Automated Certificate Management Environment (ACME) to issue
-   certificate for telephonoe numbers.
-
 ### Automated Certificate Management Environment (ACME) IP Identifier Validation Extension  (draft-ietf-acme-ip)
 This document specifies identifiers and challenges required to enable the Automated Certificate Management Environment (ACME) to issue certificates for IP addresses.
 
@@ -750,23 +745,6 @@ This document specifies new identifiers and a challenge for the
    document updates RFC 8555 to enable a privacy-preserving mode for the
    identifiers defined in this document.
 
-### Automatic Certificate Management Environment (ACME) with OpenID Federation 1.0  (draft-ietf-acme-openid-federation)
-The Automatic Certificate Management Environment (ACME) protocol
-   allows server operators to obtain TLS certificates for their
-   websites, based on a demonstration of control over the website's
-   domain via a fully-automated challenge/response protocol.
-
-   OpenID Federation 1.0 defines how to build a trust infrastructure
-   using a trusted third-party model.  It uses a trust evaluation
-   mechanism to attest to the possession of private keys, protocol
-   specific metadata and miscellaneous administrative and technical
-   information related to a specific entity.
-
-   This document defines how X.509 certificates associated with a given
-   OpenID Federation Entity can be issued by an X.509 Certification
-   Authority through the ACME protocol to the organizations which are
-   part of a federation built on top of OpenID Federation 1.0.
-
 ### Automated Certificate Management Environment (ACME) Extension for Proof-of-Possession  (draft-ietf-acme-pop)
 The Automated Certificate Management Environment (ACME) protocol
    [RFC8555] requires a PKCS#10 Certificate Signing Request (CSR) at the
@@ -793,6 +771,28 @@ The Automated Certificate Management Environment (ACME) protocol
    additive and strictly optional: clients that do not use it, and
    servers that do not support it, continue to use the standard CSR-
    based flow defined in [RFC8555] without any changes.
+
+### ACME Identifiers and Challenges for Telephone Numbers  (draft-ietf-acme-telephone)
+This document specifies identifiers and challenges required to enable
+   the Automated Certificate Management Environment (ACME) to issue
+   certificate for telephonoe numbers.
+
+### Automatic Certificate Management Environment (ACME) with OpenID Federation 1.0  (draft-ietf-acme-openid-federation)
+The Automatic Certificate Management Environment (ACME) protocol
+   allows server operators to obtain TLS certificates for their
+   websites, based on a demonstration of control over the website's
+   domain via a fully-automated challenge/response protocol.
+
+   OpenID Federation 1.0 defines how to build a trust infrastructure
+   using a trusted third-party model.  It uses a trust evaluation
+   mechanism to attest to the possession of private keys, protocol
+   specific metadata and miscellaneous administrative and technical
+   information related to a specific entity.
+
+   This document defines how X.509 certificates associated with a given
+   OpenID Federation Entity can be issued by an X.509 Certification
+   Authority through the ACME protocol to the organizations which are
+   part of a federation built on top of OpenID Federation 1.0.
 
 ## Working Group: add
 ### DHCP and Router Advertisement Options for the Discovery of Network-designated Resolvers (DNR)  (draft-ietf-add-dnr)
@@ -6197,8 +6197,7 @@ This document defines Epoch Markers as a means to establish a notion
    including CBOR time tags, RFC 3161 TimeStampToken, and nonce-like
    structures.  It also defines a CWT Claim to embed Epoch Markers in
    RFC 8392 CBOR Web Tokens, which serve as vehicles for signed protocol
-   messages.  Finally, it registers RATS Conceptual Message Wrapper
-   (CMW) Indicators for Epoch ID and Nonce.
+   messages.
 
 ### Evidence Encoding for Hardware Security Modules  (draft-ietf-rats-pkix-key-attestation)
 This document specifies a vendor-agnostic format for Evidence
@@ -6268,12 +6267,12 @@ Many workloads have limitations on what geography they are allowed to
    There are many mechanisms by which Evidence of location may be
    created and then evaluated by a Verifier.  No matter which mechanism
    is appropriate for a given situation, the result of the Verification
-   can be expressed in a similiarly defined EAT Attestation Result.
+   can be expressed in a similarly defined EAT Attestation Result.
 
    This document is about encoding a variety of geographical conclusions
-   conclusions in an Attestation Result.  In addition, one mechanism of
-   directly creating a geographic result in the form of an Endorsement
-   is described in an appendix.
+   in an Attestation Result.  In addition, one mechanism of directly
+   creating a geographic result in the form of an Endorsement is
+   described in an appendix.
 
 ### An EAT Profile for Trustworthy Device Assignment  (draft-ietf-rats-eat-da)
 In confidential computing, device assignment (DA) is the method by
@@ -6966,6 +6965,16 @@ Discussion Venues
    https://github.com/ietf-scitt/draft-birkholz-cose-cometre-ccf-
    profile.
 
+### COSE Receipts for MMRs  (draft-bryce-cose-receipts-mmr-profile)
+This document defines a new verifiable data structure type for COSE
+   Receipts [RFC9942] specifically for use with ledgers based on post-
+   order traversal binary Merkle trees and which are designed for high
+   throughput, ease of replication and compatibility with commodity
+   cloud storage.
+
+   Post-order traversal binary Merkle trees, also known as history
+   trees, are more commonly known as Merkle Mountain Ranges.
+
 ### Supply Chain Integrity, Transparency, and Trust (SCITT) Reference APIs  (draft-ietf-scitt-scrapi)
 This document specifies a REST API with the HTTP resources, request
    and response messages, and error handling needed for an interoperable
@@ -6988,6 +6997,16 @@ This document defines a new verifiable data structure (VDS) type for
    specifically designed for append-only logs produced by the
    Confidential Consortium Framework (CCF) to provide stronger tamper-
    evidence guarantees.
+
+### COSE Receipts for MMRs  (draft-ietf-scitt-receipts-mmr-profile)
+This document defines a new verifiable data structure type for COSE
+   Receipts [RFC9942] specifically for use with ledgers based on post-
+   order traversal binary Merkle trees and which are designed for high
+   throughput, ease of replication and compatibility with commodity
+   cloud storage.
+
+   Post-order traversal binary Merkle trees, also known as history
+   trees, are more commonly known as Merkle Mountain Ranges.
 
 ## Working Group: spice
 ### OpenID Connect standard claims registration for CBOR Web Tokens  (draft-maldant-spice-oidc-cwt)
@@ -7314,17 +7333,18 @@ This document specifies an experimental modification to ECN when used
 ### Improve TCP Handling of Out-of-Window Packets to Mitigate Ghost ACKs  (draft-ietf-tcpm-tcp-ghost-acks)
 Historically, TCP as specified in RFC 793 was threatened by the blind
    data injection attack because of the loose SEG.ACK value validation,
-   where the SEG.ACK value of a TCP segment is considered valid as long
-   as it does not acknowledge data ahead of what has been sent.  RFC
-   5961 improved the input validation by shrinking the range of
-   acceptable SEG.ACK values in a TCP segment.  Later, RFC 9293
-   incorporated the updates proposed by RFC 5961 as a TCP stack
-   implementation option.
+   where the SEG.ACK value of a TCP segment is considered valid in
+   synchronized states as long as it does not acknowledge data ahead of
+   what has been sent.  RFC 5961 improved the input validation by
+   shrinking the range of acceptable SEG.ACK values in a TCP segment.
+   Later, RFC 9293 incorporated the updates proposed by RFC 5961 as a
+   TCP stack implementation option.
    However, an endpoint that follows the RFC 9293 specifications can
-   still accept a TCP segment containing an SEG.ACK value acknowledging
-   data that the endpoint has never sent.  This document specifies small
-   modifications to the way TCP verifies incoming TCP segments' SEG.ACK
-   value to prevent TCP from accepting such invalid SEG.ACK values.
+   still accept in synchronized states a TCP segment containing an
+   SEG.ACK value acknowledging data that the endpoint has never sent.
+   This document specifies small modifications to the way TCP verifies
+   incoming TCP segments' SEG.ACK value to prevent TCP from accepting
+   such invalid SEG.ACK values.
 
 ### Proportional Rate Reduction  (draft-ietf-tcpm-prr-rfc6937bis)
 This document specifies a standards-track version of the Proportional
