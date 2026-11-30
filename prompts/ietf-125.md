@@ -131,7 +131,7 @@ show in the rendered view but stays in the source:
 conference: IETF 125 (Shenzhen)
 type: standards
 source_url: https://datatracker.ietf.org/meeting/125/agenda.json
-generated: 2026-11-23
+generated: 2026-11-30
 registry_key: ietf-125
 -->
 
@@ -6124,17 +6124,17 @@ Remote Attestation Procedures (RATS) enable Relying Parties to assess
 This document defines the EAT Attestation Result (EAR) message
    format.
 
-   EAR is used by a verifier to encode the result of the appraisal over
-   an attester's evidence.  It embeds an AR4SI's "trustworthiness
+   EAR is used by a Verifier to encode the result of the appraisal over
+   an Attester's Evidence.  It embeds an AR4SI's "trustworthiness
    vector" to present a normalized view of the evaluation results, thus
    easing the task of defining and computing authorization policies by
-   relying parties.  Alongside the trustworthiness vector, EAR provides
+   Relying Parties.  Alongside the trustworthiness vector, EAR provides
    contextual information bound to the appraisal process.  This allows a
-   relying party (or an auditor) to reconstruct the frame of reference
+   Relying Party (or an auditor) to reconstruct the frame of reference
    in which the trustworthiness vector was originally computed.  EAR
-   supports simple devices with one attester as well as composite
-   devices that are made of multiple attesters, allowing the state of
-   each attester to be separately examined.  EAR can also accommodate
+   supports simple devices with one Attester as well as composite
+   devices that are made of multiple Attesters, allowing the state of
+   each Attester to be separately examined.  EAR can also accommodate
    registered and unregistered extensions.  It can be serialized and
    protected using either CWT or JWT.
 
@@ -6429,14 +6429,6 @@ This document describes a method for SD-WAN CPEs using GENEVE
    This method is for Cloud Backbone to connect multiple
    segments of SD-WAN without the Cloud GWs decrypting and re-
    encrypting the payloads.
-
-### Applicability of Bidirectional Forwarding Detection (BFD) for Multi-point Networks in Virtual Router Redundancy Protocol (VRRP)  (draft-ietf-rtgwg-vrrp-p2mp-bfd)
-This document specifies the applicability of Bidirectional Forwarding
-   Detection in multipoint networks to support sub-second failure
-   detection for Virtual Router Redundancy Protocol Router Role
-   election.  The mechanism enables faster determination of the Active
-   Router without requiring any modification to the protocol behavior or
-   message formats defined in RFC 9568.
 
 ### Virtual Router Redundancy Protocol (VRRP) Version 3 for IPv4 and IPv6  (draft-ietf-rtgwg-vrrp-rfc5798bis)
 This document defines version 3 of the Virtual Router Redundancy
@@ -6843,6 +6835,13 @@ This document describes a mechanism for a link state routing protocol
    one specific case: the agreement of a common convergence timer value
    for use by routers in network convergence.
 
+### YANG Data Model for ARP  (draft-ding-rtgwg-arp-yang-model)
+This document defines a YANG data model to describe Address
+   Resolution Protocol (ARP) configurations.  The data model performs as
+   a guideline for configuring ARP capabilities on a system.  It is
+   intended this model be used by service providers who manipulate
+   devices from different vendors in a standard way.
+
 ## Working Group: savnet
 ### Source Address Validation in Inter-domain Networks Gap Analysis, Problem Statement, and Requirements  (draft-wu-savnet-inter-domain-problem-statement)
 This document provides the gap analysis of existing inter-domain
@@ -7000,7 +6999,7 @@ This document defines a new verifiable data structure (VDS) type for
 
 ### COSE Receipts for MMRs  (draft-ietf-scitt-receipts-mmr-profile)
 This document defines a new verifiable data structure type for COSE
-   Receipts [RFC9942] specifically for use with ledgers based on post-
+   Receipts (RFC 9942) specifically for use with ledgers based on post-
    order traversal binary Merkle trees and which are designed for high
    throughput, ease of replication and compatibility with commodity
    cloud storage.
@@ -7052,11 +7051,14 @@ Discussion Venues
    https://github.com/leifj/wallet-refarch.
 
 ### GLobal Unique Enterprise (GLUE) Identifiers  (draft-ietf-spice-glue-id)
-This specification establishes a URI scheme for GLobal Unique
-   Enterprise (GLUE) Identifiers.  This enables URI identifiers to be
-   used for businesses and organizations.  It enables organizational
-   identities from existing authorities to be represented within this
-   URI scheme.
+This specification defines GLobal Unique Enterprise (GLUE)
+   Identifiers, which are strings, some of which are also URIs, that
+   identify businesses and organizations.  Every GLUE Identifier begins
+   with a registered prefix that makes it globally unique.  The
+   specification establishes an IANA registry of prefixes.  Registered
+   prefixes can be the leading portion of identifiers from existing
+   organizational identifier systems, such as "urn:lei:", or can be new
+   simple string prefixes of the form "glue_name_".
 
 ### OpenID Connect Standard Claims Registration for CBOR Web Tokens  (draft-ietf-spice-oidc-cwt)
 This document registers OpenID Connect standard claims already used
@@ -7812,12 +7814,6 @@ This memo specifies the incorporation of ECN (Explicit Congestion Notification) 
 ### The Eifel Detection Algorithm for TCP  (draft-ietf-tsvwg-tcp-eifel-alg)
 The Eifel detection algorithm allows a TCP sender to detect a posteriori whether it has entered loss recovery unnecessarily.  It requires that the TCP Timestamps option defined in RFC 1323 be enabled for a connection.  The Eifel detection algorithm makes use of the fact that the TCP Timestamps option eliminates the retransmission ambiguity in TCP.  Based on the timestamp of the first acceptable ACK that arrives during loss recovery, it decides whether loss recovery was entered unnecessarily.  The Eifel detection algorithm provides a basis for future TCP enhancements.  This includes response algorithms to back out of loss recovery by restoring a TCP sender's congestion control state.  This memo defines an Experimental Protocol for the Internet community.
 
-### TCP Friendly Rate Control (TFRC): Protocol Specification  (draft-ietf-tsvwg-tfrc)
-This document specifies TCP-Friendly Rate Control (TFRC).  TFRC is a congestion control mechanism for unicast flows operating in a best- effort Internet environment.  It is reasonably fair when competing for bandwidth with TCP flows, but has a much lower variation of throughput over time compared with TCP, making it more suitable for applications such as telephony or streaming media where a relatively smooth sending rate is of importance. [STANDARDS-TRACK]
-
-### Robust Explicit Congestion Notification (ECN) Signaling with Nonces  (draft-ietf-tsvwg-tcp-nonce)
-This note describes the Explicit Congestion Notification (ECN)-nonce, an optional addition to ECN that protects against accidental or malicious concealment of marked packets from the TCP sender.  It improves the robustness of congestion control by preventing receivers from exploiting ECN to gain an unfair share of network bandwidth.  The ECN-nonce uses the two ECN-Capable Transport (ECT)codepoints in the ECN field of the IP header, and requires a flag in the TCP header.  It is computationally efficient for both routers and hosts.  This memo defines an Experimental Protocol for the Internet community.
-
 ### An Open ECN Service in the IP layer  (draft-ietf-tsvwg-ecn-ip)
 This document contributes to the effort to add explicit congestion
 notification (ECN) to IP. In the current effort to standardise ECN for TCP it is unavoidably necessary to standardise certain new aspects of IP.However, the IP aspects will not and cannot only be specific to TCP. We specify interaction with features of IP such as fragmentation,
@@ -7853,26 +7849,8 @@ This document obsoletes RFC 2960 and RFC 3309. It describes the Stream Control T
 
  The design of SCTP includes appropriate congestion avoidance behavior and resistance to flooding and masquerade attacks. [STANDARDS-TRACK]
 
-### Increasing TCP's Initial Window  (draft-ietf-tsvwg-initwin)
-This document specifies an optional standard for TCP to increase the
-permitted initial window from one segment to roughly 4K bytes,
-replacing RFC 2414.  This document discusses the advantages and
-disadvantages of the higher initial window.  The document includes
-discussion of experiments and simulations showing that the higher
-initial window does not lead to congestion collapse. Finally, the
-document provides guidance on implementation issues.
-
 ### Sockets API Extensions for the Stream Control Transmission Protocol (SCTP)  (draft-ietf-tsvwg-sctpsocket)
 This document describes a mapping of the Stream Control Transmission Protocol (SCTP) into a sockets API.  The benefits of this mapping include compatibility for TCP applications, access to new SCTP features, and a consolidated error and event notification scheme.  This document is not an Internet Standards Track specification; it is published for informational purposes.
-
-### Stream Control Transmission Protocol (SCTP) Specification Errata and Issues  (draft-ietf-tsvwg-sctpimpguide)
-This document is a compilation of issues found during six interoperability events and 5 years of experience with implementing, testing, and using SCTP along with the suggested fixes.  This document provides deltas to RFC 2960 and is organized in a time-based way.  The issues are listed in the order they were brought up.  Because some text is changed several times, the last delta in the text is the one that should be applied.  In addition to the delta, a description of the problem and the details of the solution are also provided.  This memo provides information for the Internet community.
-
-### Stream Control Transmission Protocol (SCTP) Checksum Change  (draft-ietf-tsvwg-sctpcsum)
-Stream Control Transmission Protocol [RFC2960] (SCTP) currently uses an 
-Adler-32 checksum.  For small packets Adler-32 provides weak detection 
-of errors.  This document changes that checksum and updates SCTP to 
-use a 32 bit CRC checksum.
 
 ### ULP Framing for TCP  (draft-ietf-tsvwg-tcp-ulp-frame)
 The TCP ULP Framing (TUF) protocol defines a shim layer protocol
@@ -7881,12 +7859,6 @@ a specified TCP segmentation convention between TUF endpoints.
 Together, the shim and segmentation conventions enable a TUF/TCP
 receiver to recognize ULP data units within a TCP segment
 independently of other TCP segments.
-
-### Transport Layer Security over Stream Control Transmission Protocol  (draft-ietf-tsvwg-tls-over-sctp)
-This document describes the usage of the Transport Layer Security (TLS) protocol, as defined in RFC 2246, over the Stream Control Transmission Protocol (SCTP), as defined in RFC 2960 and RFC 3309.  The user of TLS can take advantage of the features provided by SCTP, namely the support of multiple streams to avoid head of line blocking and the support of multi-homing to provide network level fault tolerance.  Additionally, discussions of extensions of SCTP are also supported, meaning especially the support of dynamic reconfiguration of IP- addresses. [STANDARDS-TRACK]
-
-### The Lightweight User Datagram Protocol (UDP-Lite)  (draft-ietf-tsvwg-udp-lite)
-This document describes the Lightweight User Datagram Protocol (UDP-Lite), which is similar to the User Datagram Protocol (UDP) (RFC 768), but can also serve applications in error-prone network environments that prefer to have partially damaged payloads delivered rather than discarded.  If this feature is not used, UDP-Lite is semantically identical to UDP. [STANDARDS-TRACK]
 
 ### TCP Extended Statistics MIB  (draft-ietf-tsvwg-tcp-mib-extension)
 This document describes extended performance statistics for TCP.  They are designed to use TCP's ideal vantage point to diagnose performance problems in both the network and the application.  If a network-based application is performing poorly, TCP can determine if the bottleneck is in the sender, the receiver, or the network itself.  If the bottleneck is in the network, TCP can provide specific information about its nature. [STANDARDS-TRACK]
@@ -7924,11 +7896,6 @@ Spurious retransmission timeouts (RTOs) cause suboptimal TCP
    performance in case of a spurious timeout. The F-RTO algorithm can
 also be applied with the SCTP protocol.
 
-### Implementing an Emergency Telecommunications Service (ETS) for Real-Time Services in the Internet Protocol Suite  (draft-ietf-tsvwg-mlpp-that-works)
-RFCs 3689 and 3690 detail requirements for an Emergency Telecommunications Service (ETS), of which an Internet Emergency Preparedness Service (IEPS) would be a part. Some of these types of services require call preemption; others require call queuing or other mechanisms. IEPS requires a Call Admission Control (CAC) procedure and a Per Hop Behavior (PHB) for the data that meet the needs of this architecture. Such a CAC procedure and PHB is appropriate to any service that might use H.323 or SIP to set up real-time sessions. The key requirement is to guarantee an elevated probability of call completion to an authorized user in time of crisis.
-
- This document primarily discusses supporting ETS in the context of the US Government and NATO, because it focuses on the Multi-Level Precedence and Preemption (MLPP) and Government Emergency Telecommunication Service (GETS) standards. The architectures described here are applicable beyond these organizations. This memo provides information for the Internet community.
-
 ### Security Attacks Found Against the Stream Control Transmission Protocol (SCTP) and Current Countermeasures  (draft-ietf-tsvwg-sctpthreat)
 This document describes certain security threats to SCTP.  It also describes ways to mitigate these threats, in particular by using techniques from the SCTP Specification Errata and Issues memo (RFC 4460).  These techniques are included in RFC 4960, which obsoletes RFC 2960.  It is hoped that this information will provide some useful background information for many of the newest requirements spelled out in the SCTP Specification Errata and Issues and included in RFC 4960.  This memo provides information for the Internet community.
 
@@ -7952,12 +7919,6 @@ The Defense Information Systems Agency of the United States
    Behavior" (MLEF PHB).  MLEF, as currently defined, has serious
    problems, which this draft seeks to discuss.
 
-### A Resource Reservation Protocol (RSVP) Extension for the Reduction of Bandwidth of a Reservation Flow  (draft-ietf-tsvwg-rsvp-bw-reduction)
-This document proposes an extension to the Resource Reservation Protocol (RSVPv1) to reduce the guaranteed bandwidth allocated to an existing reservation.  This mechanism can be used to affect individual reservations, aggregate reservations, or other forms of RSVP tunnels.  This specification is an extension of RFC 2205. [STANDARDS-TRACK]
-
-### Configuration Guidelines for DiffServ Service Classes  (draft-ietf-tsvwg-diffserv-service-classes)
-This document describes service classes configured with Diffserv and recommends how they can be used and how to construct them using Differentiated Services Code Points (DSCPs), traffic conditioners, Per-Hop Behaviors (PHBs), and Active Queue Management (AQM) mechanisms.  There is no intrinsic requirement that particular DSCPs, traffic conditioners, PHBs, and AQM be used for a certain service class, but as a policy and for interoperability it is useful to apply them consistently.  This memo provides information for the Internet community.
-
 ### Quick-Start for TCP and IP  (draft-ietf-tsvwg-quickstart)
 This document specifies an optional Quick-Start mechanism for transport protocols, in cooperation with routers, to determine an allowed sending rate at the start and, at times, in the middle of a data transfer (e.g., after an idle period). While Quick-Start is designed to be used by a range of transport protocols, in this document we only specify its use with TCP. Quick-Start is designed to allow connections to use higher sending rates when there is significant unused bandwidth along the path, and the sender and all of the routers along the path approve the Quick-Start Request.
 
@@ -7968,23 +7929,6 @@ This document describes a new chunk type, several parameters, and procedures for
 
 ### Aggregation of Resource ReSerVation Protocol (RSVP) Reservations over MPLS TE/DS-TE Tunnels  (draft-ietf-tsvwg-rsvp-dste)
 RFC 3175 specifies aggregation of Resource ReSerVation Protocol (RSVP) end-to-end reservations over aggregate RSVP reservations.  This document specifies aggregation of RSVP end-to-end reservations over MPLS Traffic Engineering (TE) tunnels or MPLS Diffserv-aware MPLS Traffic Engineering (DS-TE) tunnels.  This approach is based on RFC 3175 and simply modifies the corresponding procedures for operations over MPLS TE tunnels instead of aggregate RSVP reservations.  This approach can be used to achieve admission control of a very large number of flows in a scalable manner since the devices in the core of the network are unaware of the end-to-end RSVP reservations and are only aware of the MPLS TE tunnels. [STANDARDS-TRACK]
-
-### Adding Explicit Congestion Notification (ECN) Capability to TCP's SYN/ACK Packets  (draft-ietf-tsvwg-ecnsyn)
-This draft specifies a modification to RFC 3168 to allow TCP SYN/ACK
-   packets to be ECN-Capable.  For TCP, RFC 3168 only specified setting
-   an ECN-Capable codepoint on data packets, and not on SYN and SYN/ACK
-   packets.  However, because of the high cost to the TCP transfer of
-   having a SYN/ACK packet dropped, with the resulting retransmit
-   timeout, this document is specifying the use of ECN for the SYN/ACK
-   packet itself, when sent in response to a SYN packet with the two ECN
-   flags set in the TCP header, indicating a willingness to use ECN.
-   Setting TCP SYN/ACK packets as ECN-Capable can be of great benefit to
-   the TCP connection, avoiding the severe penalty of a retransmit
-   timeout for a connection that has not yet started placing a load on
-   the network.  The sender of the SYN/ACK packet must respond to an ECN
-   mark by reducing its initial congestion window from two, three, or
-   four segments to one segment, reducing the subsequent load from that
-   connection on the network.
 
 ### Specifying Alternate Semantics for the Explicit Congestion Notification (ECN) Field  (draft-ietf-tsvwg-ecn-alternates)
 There have been a number of proposals for alternate semantics for the Explicit Congestion Notification (ECN) field in the IP header RFC 3168.  This document discusses some of the issues in defining alternate semantics for the ECN field, and specifies requirements for a safe coexistence in an Internet that could include routers that do not understand the defined alternate semantics.  This document evolved as a result of discussions with the authors of one recent proposal for such alternate semantics.  This document specifies an Internet Best Current Practices for the Internet Community, and requests discussion and suggestions for improvements.
@@ -8034,6 +7978,72 @@ This document provides recommendations of best current practice for dropping or 
 
 ### Support for the Resource Reservation Protocol (RSVP) in Layer 3 VPNs  (draft-ietf-tsvwg-rsvp-l3vpn)
 RFC 4364 and RFC 4659 define an approach to building provider-provisioned Layer 3 VPNs (L3VPNs) for IPv4 and IPv6.  It may be desirable to use Resource Reservation Protocol (RSVP) to perform admission control on the links between Customer Edge (CE) routers and Provider Edge (PE) routers.  This document specifies procedures by which RSVP messages traveling from CE to CE across an L3VPN may be appropriately handled by PE routers so that admission control can be performed on PE-CE links.  Optionally, admission control across the provider's backbone may also be supported. [STANDARDS-TRACK]
+
+### Tunnelling of Explicit Congestion Notification  (draft-ietf-tsvwg-ecn-tunnel)
+This document redefines how the explicit congestion notification (ECN) field of the IP header should be constructed on entry to and exit from any IP-in-IP tunnel.  On encapsulation, it updates RFC 3168 to bring all IP-in-IP tunnels (v4 or v6) into line with RFC 4301 IPsec ECN processing.  On decapsulation, it updates both RFC 3168 and RFC 4301 to add new behaviours for previously unused combinations of inner and outer headers.  The new rules ensure the ECN field is correctly propagated across a tunnel whether it is used to signal one or two severity levels of congestion; whereas before, only one severity level was supported.  Tunnel endpoints can be updated in any order without affecting pre-existing uses of the ECN field, thus ensuring backward compatibility.  Nonetheless, operators wanting to support two severity levels (e.g., for pre-congestion notification -- PCN) can require compliance with this new specification.  A thorough analysis of the reasoning for these changes and the implications is included.  In the unlikely event that the new rules do not meet a specific need, RFC 4774 gives guidance on designing alternate ECN semantics, and this document extends that to include tunnelling issues. [STANDARDS-TRACK]
+
+### Applicability of Keying Methods for RSVP Security  (draft-ietf-tsvwg-rsvp-security-groupkeying)
+The Resource reSerVation Protocol (RSVP) allows hop-by-hop integrity protection of RSVP neighbors.  This requires messages to be cryptographically protected using a shared secret between participating nodes.  This document compares group keying for RSVP with per-neighbor or per-interface keying, and discusses the associated key provisioning methods as well as applicability and limitations of these approaches.  This document also discusses applicability of encrypting RSVP messages.  This document is not an Internet Standards Track specification; it is published for informational purposes.
+
+### Internet Assigned Numbers Authority (IANA) Procedures for the Management of the Service Name and Transport Protocol Port Number Registry  (draft-ietf-tsvwg-iana-ports)
+This document defines the procedures that the Internet Assigned Numbers Authority (IANA) uses when handling assignment and other requests related to the Service Name and Transport Protocol Port Number registry. It also discusses the rationale and principles behind these procedures and how they facilitate the long-term sustainability of the registry.
+
+ This document updates IANA's procedures by obsoleting the previous UDP and TCP port assignment procedures defined in Sections 8 and 9.1 of the IANA Allocation Guidelines, and it updates the IANA service name and port assignment procedures for UDP-Lite, the Datagram Congestion Control Protocol (DCCP), and the Stream Control Transmission Protocol (SCTP). It also updates the DNS SRV specification to clarify what a service name is and how it is registered. This memo documents an Internet Best Current Practice.
+
+### Stream Control Transmission Protocol (SCTP) Stream Reconfiguration  (draft-ietf-tsvwg-sctp-strrst)
+Many applications that use the Stream Control Transmission Protocol (SCTP) want the ability to "reset" a stream.  The intention of resetting a stream is to set the numbering sequence of the stream back to 'zero' with a corresponding notification to the application layer that the reset has been performed.  Applications requiring this feature want it so that they can "reuse" streams for different purposes but still utilize the stream sequence number so that the application can track the message flows.  Thus, without this feature, a new use of an old stream would result in message numbers greater than expected, unless there is a protocol mechanism to "reset the streams back to zero".  This document also includes methods for resetting the transmission sequence numbers, adding additional streams, and resetting all stream sequence numbers. [STANDARDS-TRACK]
+
+### Datagram Transport Layer Security (DTLS) for Stream Control Transmission Protocol (SCTP)  (draft-ietf-tsvwg-dtls-for-sctp)
+This document describes the usage of the Datagram Transport Layer Security (DTLS) protocol over the Stream Control Transmission Protocol (SCTP).
+
+ DTLS over SCTP provides communications privacy for applications that use SCTP as their transport protocol and allows client/server applications to communicate in a way that is designed to prevent eavesdropping and detect tampering or message forgery.
+
+ Applications using DTLS over SCTP can use almost all transport features provided by SCTP and its extensions. [STANDARDS-TRACK]
+
+### Identifying Modified Explicit Congestion Notification (ECN) Semantics for Ultra-Low Queuing Delay  (draft-briscoe-tsvwg-ecn-l4s-id)
+This specification defines the identifier to be used on IP packets
+   for a new network service called low latency, low loss and scalable
+   throughput (L4S).  It is similar to the original (or 'Classic')
+   Explicit Congestion Notification (ECN).  'Classic' ECN marking was
+   required to be equivalent to a drop, both when applied in the network
+   and when responded to by a transport.  Unlike 'Classic' ECN marking,
+   for packets carrying the L4S identifier, the network applies marking
+   more immediately and more aggressively than drop, and the transport
+   response to each mark is reduced and smoothed relative to that for
+   drop.  The two changes counterbalance each other so that the
+   throughput of an L4S flow will be roughly the same as a 'Classic'
+   flow under the same conditions.  However, the much more frequent
+   control signals and the finer responses to them result in ultra-low
+   queuing delay without compromising link utilization, even during high
+   load.  Examples of new active queue management (AQM) marking
+   algorithms and examples of new transports (whether TCP-like or real-
+   time) are specified separately.  The new L4S identifier is the key
+   piece that enables them to interwork and distinguishes them from
+   'Classic' traffic.  It gives an incremental migration path so that
+   existing 'Classic' TCP traffic will be no worse off, but it can be
+   prevented from degrading the ultra-low delay and loss of the new
+   scalable transports.
+
+### Stream Control Transmission Protocol (SCTP) Chunk Flags Registration  (draft-ietf-tsvwg-sctp-chunk-flags)
+This document defines the procedure for registering chunk flags with the Internet Assigned Numbers Authority (IANA) for the Stream Control Transmission Protocol (SCTP).  It updates RFC 4960 and also defines the IANA registry for contents for currently defined chunk types.  It does not change SCTP in any other way. [STANDARDS-TRACK]
+
+### Deprecation of ICMP Source Quench Messages  (draft-ietf-tsvwg-source-quench)
+This document formally deprecates the use of ICMP Source Quench messages by transport protocols, formally updating RFC 792, RFC 1122, and RFC 1812. [STANDARDS-TRACK]
+
+### Updates to Network Address Translation (NAT) Behavioral Requirements  (draft-ietf-tsvwg-behave-requirements-update)
+This document clarifies and updates several requirements of RFCs 4787, 5382, and 5508 based on operational and development experience. The focus of this document is Network Address Translation from IPv4 to IPv4 (NAT44).
+
+ This document updates RFCs 4787, 5382, and 5508.
+
+### UDP Encapsulation of Stream Control Transmission Protocol (SCTP) Packets for End-Host to End-Host Communication  (draft-ietf-tsvwg-sctp-udp-encaps)
+This document describes a simple method of encapsulating Stream Control Transmission Protocol (SCTP) packets into UDP packets and its limitations. This allows the usage of SCTP in networks with legacy NATs that do not support SCTP. It can also be used to implement SCTP on hosts without directly accessing the IP layer, for example, implementing it as part of the application without requiring special privileges.
+
+ Please note that this document only describes the functionality required within an SCTP stack to add on UDP encapsulation, providing only those mechanisms for two end-hosts to communicate with each other over UDP ports. In particular, it does not provide mechanisms to determine whether UDP encapsulation is being used by the peer, nor the mechanisms for determining which remote UDP port number can be used. These functions are out of scope for this document.
+
+ This document covers only end-hosts and not tunneling (egress or ingress) endpoints.
+
+### Extensions to Generic Aggregate RSVP for IPv4 and IPv6 Reservations over Pre-Congestion Notification (PCN) Domains  (draft-ietf-tsvwg-rsvp-pcn)
+This document specifies extensions to Generic Aggregate RSVP (RFC 4860) for support of the Pre-Congestion Notification (PCN) Controlled Load (CL) and Single Marking (SM) edge behaviors over a Diffserv cloud using PCN.
 
 ## Working Group: v6ops
 ### Unintended Operational Issues With ULA  (draft-ietf-v6ops-ula)
