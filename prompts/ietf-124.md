@@ -131,7 +131,7 @@ show in the rendered view but stays in the source:
 conference: IETF 124 (Montreal)
 type: standards
 source_url: https://datatracker.ietf.org/meeting/124/agenda.json
-generated: 2026-11-30
+generated: 2026-12-07
 registry_key: ietf-124
 -->
 
@@ -720,11 +720,12 @@ This document specifies an extension to the Automated Certificate
    BundleEID and as an ACME Identifier type "bundleEID".
 
 ### Automated Certificate Management Environment (ACME) DNS Labeled With ACME Account ID Challenge  (draft-ietf-acme-dns-account-label)
-This document outlines a new DNS-based challenge type for the ACME
-   protocol that enables multiple independent systems to authorize a
-   single domain name concurrently.  By adding a unique label to the DNS
-   validation record name, the dns-account-01 challenge avoids CNAME
-   delegation conflicts inherent to the dns-01 challenge type.  This is
+This document specifies a new DNS-based challenge type for the
+   Automated Certificate Management Environment (ACME) protocol that
+   enables multiple independent systems to authorize a single domain
+   name concurrently.  By adding a unique label to the DNS validation
+   record name, the dns-account-01 challenge avoids CNAME delegation
+   conflicts inherent to the dns-01 challenge type.  This is
    particularly valuable for multi-region or multi-cloud deployments
    that wish to rely upon DNS-based domain control validation and need
    to independently obtain certificates for the same domain.
@@ -744,6 +745,14 @@ This document specifies new identifiers and a challenge for the
    allows validating the identity of a device using attestation.  This
    document updates RFC 8555 to enable a privacy-preserving mode for the
    identifiers defined in this document.
+
+### Post-Quantum Algorithm Agility for ACME  (draft-ar-acme-pqc-tlsjws)
+This document updates RFC 8555 (ACME) to remove the traditional
+   mandatory-to-implement JSON Web Signature (JWS) algorithm, which a
+   Cryptographically Relevant Quantum Computer (CRQC) can break.  ACME
+   deployments instead adopt post-quantum (PQ) and post-quantum/
+   traditional (PQ/T) hybrid algorithms from the JOSE and TLS
+   registries, with no further update to ACME.
 
 ### Automated Certificate Management Environment (ACME) Extension for Proof-of-Possession  (draft-ietf-acme-pop)
 The Automated Certificate Management Environment (ACME) protocol
