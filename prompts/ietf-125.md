@@ -131,7 +131,7 @@ show in the rendered view but stays in the source:
 conference: IETF 125 (Shenzhen)
 type: standards
 source_url: https://datatracker.ietf.org/meeting/125/agenda.json
-generated: 2026-12-07
+generated: 2026-12-15
 registry_key: ietf-125
 -->
 
@@ -1759,8 +1759,7 @@ This document specifies JSON Object Signing and Encryption (JOSE) and
    CBOR Object Signing and Encryption (COSE) serializations for FFT
    (fast-Fourier transform) over NTRU-Lattice-Based Digital Signature
    Algorithm (FN-DSA), a Post-Quantum Cryptography (PQC) digital
-   signature scheme defined in US NIST FIPS 206 (expected to be
-   published in late 2026 early 2027).
+   signature scheme that US NIST is standardizing as FIPS 206.
 
    It does not define new cryptographic primitives; rather, it specifies
    how existing FN-DSA mechanisms are serialized for use in JOSE and
@@ -1773,10 +1772,11 @@ Digital signatures are used within JSON Object Signing and Encryption
    integrity and authenticity of messages, such as JSON Web Signatures
    and signed COSE structures.  This document specifies JOSE and COSE
    serializations for the Stateless Hash-Based Digital Signature
-   Standard (SLH-DSA), a Post-Quantum Cryptography (PQC) digital
-   signature scheme defined in US NIST FIPS 205.  The conventions for
-   the associated algorithm identifiers, signatures, public keys, and
-   private keys are also specified.
+   Algorithm (SLH-DSA), a Post-Quantum Cryptography (PQC) digital
+   signature scheme defined in US NIST FIPS 205 (Stateless Hash-Based
+   Digital Signature Standard).  The conventions for the associated
+   algorithm identifiers, signatures, public keys, and private keys are
+   also specified in this document.
 
 ### CBOR Web Token (CWT) Claims in COSE Headers  (draft-ietf-cose-cwt-claims-in-headers)
 This document describes how to include CBOR Web Token (CWT) claims in
@@ -4987,7 +4987,7 @@ This specification proposes an additional JSON Web Token (JWT)
 The OAuth 2.1 authorization framework enables an application to
    obtain limited access to a protected resource, either on behalf of a
    resource owner by orchestrating an approval interaction between the
-   resource owner and an authorization service, or by allowing the
+   resource owner and an authorization server, or by allowing the
    application to obtain access on its own behalf.  This specification
    replaces and obsoletes the OAuth 2.0 Authorization Framework
    described in RFC 6749 and the Bearer Token Usage in RFC 6750.
@@ -5738,9 +5738,8 @@ QUIC uses Retry packets to reduce load on stressed servers, by
    packets that can succeed despite the anti-tampering mechanism.
 
 ### QUIC event definitions for qlog  (draft-ietf-quic-qlog-quic-events)
-This document describes a qlog event schema containing concrete qlog
-   event definitions and their metadata for the core QUIC protocol and
-   selected extensions.
+This document defines a qlog event schema containing concrete events
+   for the core QUIC protocol and selected extensions.
 
 Note to Readers
 
@@ -5846,15 +5845,14 @@ QUIC defines a RESET_STREAM frame to abort sending on a stream.  When
    data up to a certain byte offset.
 
 ### qlog: Structured Logging for Network Protocols  (draft-ietf-quic-qlog-main-schema)
-qlog provides extensible structured logging for network protocols,
-   allowing for easy sharing of data that benefits common debug and
-   analysis methods and tooling.  This document describes key concepts
-   of qlog: formats, files, traces, events, and extension points.  This
-   definition includes the high-level log file schemas, and generic
-   event schemas.  Requirements and guidelines for creating protocol-
-   specific event schemas are also presented.  All schemas are defined
-   independent of serialization format, allowing logs to be represented
-   in various ways such as JSON, CSV, or protobuf.
+This document defines qlog, an extensible structured logging format
+   for network protocols, so that logs can be shared and analyzed with
+   common tools.  It describes the key concepts of qlog: formats, files,
+   traces, events, and extension points.  It defines the high-level log
+   file schemas and generic event schemas, and it gives requirements and
+   guidelines for defining protocol-specific event schemas.  The schemas
+   are independent of serialization format.  This document maps them to
+   JSON and JSON Text Sequences.
 
 Note to Readers
 
